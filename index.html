@@ -38,6 +38,7 @@
   html{-webkit-text-size-adjust:100%}
   body{
     font-family:var(--sans);
+    overflow-x:clip;
     background:
       radial-gradient(1000px 620px at 12% -10%, rgba(124,108,255,.20), transparent 62%),
       radial-gradient(820px 520px at 96% 4%, rgba(96,190,255,.10), transparent 60%),
@@ -65,13 +66,13 @@
 
   /* ---------- header ---------- */
   .top{
-    position:sticky; top:0; z-index:40;
-    margin:0 -20px; padding:14px 20px 0;
+    position:sticky; top:0; z-index:40; box-sizing:border-box;
+    width:100vw; margin-left:calc(50% - 50vw); padding:14px 20px 0;
     background:linear-gradient(180deg, rgba(10,10,15,.94) 30%, rgba(10,10,15,.72) 78%, rgba(10,10,15,0));
     backdrop-filter:blur(14px) saturate(140%);
     -webkit-backdrop-filter:blur(14px) saturate(140%);
   }
-  .top-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .top-in{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:11px;min-width:0}
   .logo{
     width:38px;height:38px;border-radius:11px;flex:none;
@@ -123,6 +124,7 @@
   /* ---------- filter bar ---------- */
   .bar{
     display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    max-width:1200px;margin:0 auto;
     padding:14px 0 16px;
   }
   .chips{display:flex;gap:7px;flex-wrap:wrap}
@@ -417,7 +419,7 @@
   }
   @media (max-width:720px){
     .wrap{padding:0 14px 56px}
-    .top{margin:0 -14px;padding:12px 14px 0}
+    .top{padding:12px 14px 0}
     .brand p{display:none}
     .tools{width:100%;margin-left:0}
     .search{flex:1;min-width:0}
@@ -565,7 +567,7 @@
   </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"><i></i><span id="toastMsg">복사됨</span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><i></i><span id="toastMsg"></span></div>
 
 <script>
 /* =========================================================
