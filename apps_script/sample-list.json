@@ -1,4 +1,0 @@
-{"ok":true,"sheet":"시트1","count":2,"items":[
-{"row":2,"id":"demo-pop","title":"연동 확인용 · 타이틀 팝","tool":"ae","category":"익스프레션","property":"Scale","desc":"시트에서 불러온 공용 레시피가 어떻게 보이는지 확인하는 임시 항목","code":"s = 100 + Math.sin(time * 6) * 2;\n[s, s]","note":"연결 테스트","createdAt":"2026-12-08 18:20"},
-{"row":3,"id":"demo-cut","title":"연동 확인용 · 컷 단축키","tool":"pr","category":"단축키·워크플로","property":"클립 전체","desc":"","code":"Ctrl/⌘ + Shift + D","note":"","createdAt":"2026-12-08 18:21"}
-]}
