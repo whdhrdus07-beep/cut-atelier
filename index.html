@@ -959,16 +959,17 @@ function drawBrackets(ctx, w, h, color, pad, len){
   });
 }
 
-function pill(ctx, x, y, text, color){
+function pill(ctx, x, y, text, color, align){
   ctx.font = '600 9px ui-monospace, Menlo, monospace';
   const tw = ctx.measureText(text).width;
+  const bx = align === 'right' ? x - tw - 12 : x;
   ctx.fillStyle = 'rgba(8,8,14,.72)';
-  roundRect(ctx, x, y - 9, tw + 12, 18, 5);
+  roundRect(ctx, bx, y - 9, tw + 12, 18, 5);
   ctx.fill();
   ctx.fillStyle = color;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(text, x + 6, y + .5);
+  ctx.fillText(text, bx + 6, y + .5);
 }
 
 const DRAW = {
@@ -1003,7 +1004,7 @@ const DRAW = {
     // readout
     ctx.textBaseline = 'middle';
     pill(ctx, 10, h - 13, 'x ' + (x * .85).toFixed(1).replace('-', '−') + '  y ' + (y * .85).toFixed(1).replace('-', '−'), 'rgba(214,206,255,.85)');
-    pill(ctx, w - 74, h - 13, 'Sin +1.2', 'rgba(120,220,255,.8)');
+    pill(ctx, w - 10, h - 13, 'Sin +1.2', 'rgba(120,220,255,.8)', 'right');
   },
 
   wiggle(ctx, w, h, t, P, extra){
@@ -1112,7 +1113,7 @@ const DRAW = {
 
     ctx.textBaseline = 'middle';
     pill(ctx, 10, h - 13, tt >= land ? 'B O U N C E' : 'F A L L', tt >= land ? 'rgba(255,180,220,.9)' : 'rgba(180,190,255,.7)');
-    pill(ctx, w - 96, h - 13, 'e^-' + fmt(P.decay) + 't', 'rgba(120,220,255,.8)');
+    pill(ctx, w - 10, h - 13, 'e^-' + fmt(P.decay) + 't', 'rgba(120,220,255,.8)', 'right');
   },
 
   spin(ctx, w, h, t, P){
@@ -1172,7 +1173,7 @@ const DRAW = {
     const d = ((deg % 360) + 360) % 360;
     ctx.textBaseline = 'middle';
     pill(ctx, 10, h - 13, '∠ ' + d.toFixed(0) + '°', 'rgba(214,206,255,.9)');
-    pill(ctx, w - 74, h - 13, 'time × 1', 'rgba(120,220,255,.8)');
+    pill(ctx, w - 10, h - 13, 'time × 1', 'rgba(120,220,255,.8)', 'right');
   }
 };
 
@@ -1261,10 +1262,12 @@ function cardHTML(item, idx){
   const code = fillCode(item, vals);
   const mine = !SEED.some(s => s.id === item.id);
 
+  const catBadge = (item.category && item.category !== tool.label)
+    ? `<span class="badge cat">${esc(item.category)}</span>` : '';
   const headBadges = `
     <div class="head">
       <span class="badge ${tool.cls}"><i></i>${esc(tool.label)}</span>
-      <span class="badge cat">${esc(item.category || '레시피')}</span>
+      ${catBadge}
       ${item.featured ? '<span class="badge new">1호 등록</span>' : ''}
       ${mine ? '<span class="badge new">내가 추가</span>' : ''}
       ${item.property ? `<span class="badge cat">${esc(item.property)}</span>` : ''}
