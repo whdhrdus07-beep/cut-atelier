@@ -593,6 +593,22 @@ const SEED = [
     ]
   },
   {
+    id: 'float-random-drift',
+    tool: 'ae',
+    category: '익스프레션',
+    property: 'Position (위치)',
+    title: '천천히 랜덤좌표 두둥실 부유',
+    desc: '일정 주기마다 새 랜덤 좌표를 한 점 뽑고, ease로 그 사이를 미끄러지듯 옮겨가는 진짜 랜덤 부유. 사인파처럼 같은 자리만 맴돌지 않고 매번 다른 곳으로 천천히 떠내려가요.',
+    memo: 'seedRandom(i, true)가 좌표를 시간과 상관없이 고정해 줘서 재생할 때마다·렌더할 때마다 궤적이 똑같이 나와요. dur를 6~8초로 늘리면 물 위에 뜬 듯 더 느릿해지고, amp를 40 이상으로 올리면 카메라가 크게 도는 느낌. 3D 레이어에서 Z축까지 떠다니게 하려면 random([-amp, -amp, -amp], [amp, amp, amp])처럼 세 개씩 넣으세요.',
+    tip: 'Alt+클릭 → Position',
+    preview: 'float',
+    code: 'dur = {dur}; amp = {amp};\ni = Math.floor(time / dur);\nu = (time - i * dur) / dur;\nseedRandom(i, true);     p1 = random([-amp, -amp], [amp, amp]);\nseedRandom(i + 1, true); p2 = random([-amp, -amp], [amp, amp]);\nvalue + ease(u, 0, 1, p1, p2)',
+    params: [
+      { key: 'dur', label: 'dur · 이동 주기', min: 1.5, max: 8, step: 0.1, value: 3.5, unit: '초' },
+      { key: 'amp', label: 'amp · 부유 반경', min: 5, max: 60, step: 1, value: 22, unit: 'px' }
+    ]
+  },
+  {
     id: 'wiggle-handheld',
     tool: 'ae',
     category: '익스프레션',
@@ -1012,6 +1028,81 @@ const DRAW = {
     ctx.textBaseline = 'middle';
     pill(ctx, 10, h - 13, 'x ' + (x * .85).toFixed(1).replace('-', '−') + '  y ' + (y * .85).toFixed(1).replace('-', '−'), 'rgba(214,206,255,.85)');
     pill(ctx, w - 10, h - 13, 'Sin +1.2', 'rgba(120,220,255,.8)', 'right');
+  },
+
+  float(ctx, w, h, t, P){
+    const dur = Math.max(0.4, P.dur || 3.5);
+    const s = Math.min(w / 320, 1.25);
+    const amp = (P.amp || 0) * s * 0.85;
+
+    // seedRandom(i)처럼 인덱스마다 고정된 랜덤 좌표
+    const wp = k => [
+      (hash1(k * 1.73 + 3.11) * 2 - 1) * amp,
+      (hash1(k * 4.37 + 7.71) * 2 - 1) * amp
+    ];
+    const sm = v => v * v * (3 - 2 * v);   // ease(0→1)와 거의 같은 곡선
+    const at = tt => {
+      const k = Math.floor(tt / dur);
+      const p1 = wp(k), p2 = wp(k + 1);
+      const e = sm(Math.min(1, Math.max(0, (tt - k * dur) / dur)));
+      return [p1[0] + (p2[0] - p1[0]) * e, p1[1] + (p2[1] - p1[1]) * e];
+    };
+
+    const cx = w / 2, cy = h / 2 - h * .03;
+    const cur = at(t);
+    const next = wp(Math.floor(t / dur) + 1);
+
+    ctx.fillStyle = 'rgba(255,255,255,.05)';
+    for(let gx = 10; gx < w; gx += 22) for(let gy = 10; gy < h; gy += 22) ctx.fillRect(gx, gy, 1.4, 1.4);
+
+    // 지나온 궤적
+    const span = Math.min(2.4, dur * 1.2);
+    const N = 44;
+    let prev = null;
+    ctx.lineCap = 'round';
+    for(let j = N; j >= 0; j--){
+      const tt = t - span * (j / N);
+      if(tt < 0) continue;
+      const q = at(tt);
+      const x = cx + q[0], y = cy + q[1];
+      if(prev){
+        const a = 1 - j / N;
+        ctx.strokeStyle = 'rgba(157,139,255,' + (0.05 + a * 0.55).toFixed(3) + ')';
+        ctx.lineWidth = 1.2 + a * 1.4;
+        ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(x, y); ctx.stroke();
+      }
+      prev = [x, y];
+    }
+
+    // 다음 도착 좌표
+    const nx = cx + next[0], ny = cy + next[1];
+    ctx.setLineDash([3, 4]);
+    ctx.strokeStyle = 'rgba(120,220,255,.35)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(cx + cur[0], cy + cur[1]); ctx.lineTo(nx, ny); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(120,220,255,.8)';
+    ctx.beginPath(); ctx.arc(nx, ny, 5, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(nx - 9, ny); ctx.lineTo(nx - 6, ny);
+    ctx.moveTo(nx + 6, ny); ctx.lineTo(nx + 9, ny);
+    ctx.moveTo(nx, ny - 9); ctx.lineTo(nx, ny - 6);
+    ctx.moveTo(nx, ny + 6); ctx.lineTo(nx, ny + 9);
+    ctx.stroke();
+
+    // 떠다니는 장면
+    ctx.save();
+    ctx.translate(cx + cur[0], cy + cur[1]);
+    drawScene(ctx, w * .62, h * .5, 'rgba(255,255,255,.75)', 'FLOAT');
+    ctx.restore();
+
+    ctx.fillStyle = 'rgba(157,139,255,.95)';
+    ctx.beginPath(); ctx.arc(cx + cur[0], cy + cur[1], 2.4, 0, Math.PI * 2); ctx.fill();
+
+    drawBrackets(ctx, w, h, 'rgba(157,139,255,.45)', 11, 12);
+    ctx.textBaseline = 'middle';
+    pill(ctx, 10, h - 13, 'x ' + cur[0].toFixed(1).replace('-', '−') + '  y ' + cur[1].toFixed(1).replace('-', '−'), 'rgba(214,206,255,.85)');
+    pill(ctx, w - 10, h - 13, 'dur ' + fmt(dur) + 's', 'rgba(120,220,255,.8)', 'right');
   },
 
   wiggle(ctx, w, h, t, P, extra){

@@ -10,14 +10,15 @@
 | # | 레시피 | 툴 | 붙이는 곳 |
 |---|--------|----|-----------|
 | 01 | 부유하는 카메라 쉐이킹 | After Effects | Position |
-| 02 | 자연스러운 손떨림 (Wiggle) | After Effects | Position |
-| 03 | 스톱모션 프레임 드랍 (Posterize Time) | After Effects | Position |
-| 04 | 탄성 바운스 착지 (Inertial Bounce) | After Effects | Position |
-| 05 | 무한 회전 (Time Rotation) | After Effects | Rotation |
-| 06 | 속도 램프로 슬로우모션 만들기 | Premiere Pro | 클립 전체 |
-| 07 | 컷 편집 단축키 8개 | Premiere Pro | 편집 전반 |
-| 08 | 카메라 흔들림 3콤보 | 연출·팁 | Null → 장면 |
-| 09 | 익스프레션 붙이는 기본기 5 | 연출·팁 | Alt+클릭 |
+| 02 | 천천히 랜덤좌표 두둥실 부유 | After Effects | Position |
+| 03 | 자연스러운 손떨림 (Wiggle) | After Effects | Position |
+| 04 | 스톱모션 프레임 드랍 (Posterize Time) | After Effects | Position |
+| 05 | 탄성 바운스 착지 (Inertial Bounce) | After Effects | Position |
+| 06 | 무한 회전 (Time Rotation) | After Effects | Rotation |
+| 07 | 속도 램프로 슬로우모션 만들기 | Premiere Pro | 클립 전체 |
+| 08 | 컷 편집 단축키 8개 | Premiere Pro | 편집 전반 |
+| 09 | 카메라 흔들림 3콤보 | 연출·팁 | Null → 장면 |
+| 10 | 익스프레션 붙이는 기본기 5 | 연출·팁 | Alt+클릭 |
 
 ## 기능
 
