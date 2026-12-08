@@ -27,12 +27,15 @@
 - **원클릭 코드 복사** — 클립보드 권한이 막힌 환경에서는 자동으로 대체 복사
 - **검색 · 툴 필터 · 즐겨찾기(★)**
 - **＋ 새 코드 추가** — localStorage에 저장, JSON 내보내기/불러오기로 백업
+- **구글 시트 연동** — 연결해 두면 `＋ 새 코드`가 로컬과 시트에 같이 저장되고, 어디서 열어도 `↻ 시트 새로고침`으로 같은 레시피를 불러옵니다
+- **패밀리 사이트 바** — 무료 허브 · 빌드잇 허브 · 컷 아틀리에를 위/아래에서 바로 오감
 - **반응형 다크 스튜디오 테마** — 모바일 1열 / 데스크톱 2~3열, `prefers-reduced-motion` 존중
 
 ## 구조
 
 ```
-index.html      # 단일 파일 (HTML + CSS + JS, 외부 의존성 없음)
+index.html                  # 화면 (HTML + CSS + JS, 외부 의존성 없음)
+apps_script/atelier.gs      # 구글 시트에 붙여 넣는 Apps Script (웹 앱)
 ```
 
 빌드 과정이 없습니다. `index.html`을 열거나 아무 정적 호스팅에 올리면 그대로 동작합니다.
@@ -41,7 +44,21 @@ index.html      # 단일 파일 (HTML + CSS + JS, 외부 의존성 없음)
 python3 -m http.server 8000   # 로컬 확인
 ```
 
+## 구글 시트 연동 (한 번만 준비)
+
+1. 시트 **「Cut Atelier 레시피」** — https://docs.google.com/spreadsheets/d/1GOJVMjmUNXNnHUTbZhhy90Nom3zjKPsUPIlQggDEhG8/edit
+   `시트1` 탭 머리글: `id · title · tool · category · property · desc · code · note · createdAt`
+2. 시트에서 **확장 프로그램 > Apps Script** → 기본 `Code.gs`를 지우고 `apps_script/atelier.gs` 내용을 그대로 붙여 넣고 저장
+3. `atelier.gs` 위쪽 `var ATELIER_PIN = '여기에_원하는_핀번호';` 의 값을 내 비밀코드로 바꿈
+4. **배포 > 새 배포 > 유형: 웹 앱** — 설명 `atelier`, 실행 `나`, 액세스 `모든 사용자` → 나온 `.../exec` 주소 복사
+5. Cut Atelier 화면의 **🔗 시트** 버튼에 주소와 비밀코드를 넣고 저장
+
+- 읽기(목록)는 비밀코드 없이 열려 있고, **쓰기(추가·수정·삭제)만 비밀코드**로 막습니다.
+- 비밀코드는 브라우저 localStorage(`cutatelier.v1.sheet.pin`)에만 저장되고, 한 번 넣으면 칸이 접히고 `🔑 코드 변경`만 남습니다.
+- 시트에 못 보낸 코드는 `cutatelier.v1.outbox`에 담아 두었다가, 연결이 되면 다음 새로고침 때 다시 보냅니다.
+- 같은 `id`로 다시 보내면 새 줄을 만들지 않고 그 줄을 고칩니다.
+
 ## 메모
 
-- 새로 추가한 코드와 즐겨찾기는 브라우저 localStorage(`cutatelier.v1.*`)에 남습니다. 기기를 바꾸면 내보내기 → 불러오기로 옮기세요.
+- 새로 추가한 코드와 즐겨찾기는 브라우저 localStorage(`cutatelier.v1.*`)에 남습니다. 기기를 바꾸면 시트 연동이나 내보내기 → 불러오기로 옮기세요.
 - 시드 레시피는 `index.html`의 `SEED` 배열에 있습니다.

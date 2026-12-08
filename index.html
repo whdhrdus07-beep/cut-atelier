@@ -34,6 +34,7 @@
     --sans:"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html,body{margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
   body{
@@ -203,6 +204,7 @@
   .badge.tip{color:#8be9cf;background:var(--tip-dim);border-color:rgba(88,215,180,.22)}
   .badge.cat{color:var(--muted);background:rgba(255,255,255,.045);border-color:var(--line-soft);font-weight:600}
   .badge.new{color:#ffd9a3;background:rgba(244,168,107,.13);border-color:rgba(244,168,107,.3)}
+  .badge.sheet{color:#9fe8ff;background:rgba(96,190,255,.13);border-color:rgba(96,190,255,.3)}
   .head .fav{
     margin-left:auto;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
     color:var(--muted-2);font-size:15px;line-height:1;transition:all .16s;
@@ -404,6 +406,8 @@
     display:flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast.bad{border-color:rgba(255,122,144,.55)}
+  .toast.bad i{background:#ff7a90;box-shadow:0 0 10px #ff7a90}
   .toast i{width:6px;height:6px;border-radius:50%;background:#5ee2a8;box-shadow:0 0 10px #5ee2a8;flex:none}
 
   .pfoot{
@@ -412,6 +416,37 @@
     font-size:11px;color:var(--muted-2);
   }
   .pfoot .k{font-family:var(--mono);letter-spacing:.06em;color:#8d7bff}
+  .pfoot .family{display:flex;flex-basis:100%;align-items:baseline;gap:2px 10px;flex-wrap:wrap;margin-top:2px}
+  .pfoot .family .ft{font-family:var(--mono);letter-spacing:.06em;color:#8d7bff}
+  .pfoot .family .here{color:var(--text);font-weight:650}
+  .pfoot .family a{color:var(--muted);text-decoration:none}
+  .pfoot .family a:hover{color:var(--text);text-decoration:underline}
+
+  /* ---------- 패밀리 사이트 ---------- */
+  .famrow{max-width:1200px;margin:0 auto 10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .famrow .ft{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted-2);margin-right:3px}
+  .famrow a{
+    display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;
+    border-radius:999px;border:1px solid var(--line-soft);background:rgba(255,255,255,.03);
+    color:var(--muted);font-size:11.5px;font-weight:600;text-decoration:none;white-space:nowrap;
+    transition:color .16s, border-color .16s, background .16s;
+  }
+  .famrow a:hover{color:var(--text);border-color:rgba(157,139,255,.45);background:rgba(157,139,255,.1)}
+  .famrow a.on{color:#0d0b1a;font-weight:750;border-color:transparent;background:linear-gradient(160deg,#b7aaff,#8f7bff 60%,#7560f0);box-shadow:0 6px 18px -10px rgba(140,120,255,.9)}
+  .famrow a .e{font-size:12px;line-height:1}
+
+  /* ---------- 시트 연결 ---------- */
+  .sdot{width:6px;height:6px;border-radius:50%;background:#5ee2a8;box-shadow:0 0 8px #5ee2a8;margin-left:1px}
+  .sdot[hidden]{display:none}
+  .sstatus{margin-top:12px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(9,9,14,.6);font-size:12px;line-height:1.6;color:var(--muted)}
+  .sstatus b{color:var(--text)}
+  .sstatus.ok{border-color:rgba(94,226,168,.35);background:rgba(94,226,168,.07)}
+  .sstatus.bad{border-color:rgba(255,122,144,.35);background:rgba(255,122,144,.07);color:#ffc4cd}
+  .ssteps{margin:10px 0 0;padding-left:17px;font-size:11.5px;line-height:1.75;color:var(--muted-2)}
+  .ssteps a{color:#b9abff}
+  .ssteps code{font-family:var(--mono);font-size:11px;color:#cfc6ff}
+  .pinrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pinrow .btn{height:34px;padding:0 11px;font-size:12px}
 
   @media (min-width:920px){
     .card--featured .body{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -421,6 +456,9 @@
     .wrap{padding:0 14px 56px}
     .top{padding:12px 14px 0}
     .brand p{display:none}
+    .famrow{margin-bottom:8px;gap:5px}
+    .famrow .ft{display:none}
+    .famrow a{height:24px;padding:0 8px;font-size:11px}
     .tools{width:100%;margin-left:0}
     .search{flex:1;min-width:0}
     .search input{width:100%}
@@ -446,6 +484,12 @@
 <body>
 <div class="wrap">
   <header class="top">
+    <nav class="famrow" aria-label="패밀리 사이트">
+      <span class="ft">FAMILY</span>
+      <a href="https://whdhrdus07-beep.github.io/free-hub/"><span class="e">🎁</span>무료 허브</a>
+      <a href="https://whdhrdus07-beep.github.io/buildit-hub/"><span class="e">🗺️</span>빌드잇 허브</a>
+      <a class="on" href="./" aria-current="page"><span class="e">🎬</span>컷 아틀리에</a>
+    </nav>
     <div class="top-in">
       <div class="brand">
         <div class="logo" aria-hidden="true">
@@ -467,6 +511,14 @@
           <input id="q" type="search" placeholder="코드·제목·속성으로 검색" aria-label="레시피 검색" autocomplete="off" />
           <kbd>/</kbd>
         </div>
+        <button class="btn btn--ghost" id="btnSheet" title="구글 시트 연결" aria-label="구글 시트 연결">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.6a4.2 4.2 0 0 0 6 .5l2.4-2.4a4.2 4.2 0 0 0-6-6l-1.3 1.3"/><path d="M14 10.4a4.2 4.2 0 0 0-6-.5L5.6 12.3a4.2 4.2 0 0 0 6 6l1.3-1.3"/></svg>
+          <span class="btn--label">시트</span><i class="sdot" id="sheetDot" hidden></i>
+        </button>
+        <button class="btn btn--ghost" id="btnSheetRefresh" title="구글 시트에서 공용 레시피 새로고침" aria-label="시트 새로고침" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 1 0-2.1 6.4"/><path d="M20 4.6v6.4h-6.4"/></svg>
+          <span class="btn--label">↻ 시트 새로고침</span>
+        </button>
         <button class="btn btn--ghost" id="btnExport" title="내 코드와 즐겨찾기를 JSON으로 내보내기" aria-label="JSON 내보내기">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.2 12 14.7l4.5-4.5"/><path d="M4.5 17.5v2.2h15v-2.2"/></svg>
           <span class="btn--label">내보내기</span>
@@ -496,7 +548,16 @@
   <footer class="pfoot">
     <span class="k">CUT ATELIER</span>
     <span>새로 추가한 코드와 ★는 이 브라우저(localStorage)에 저장돼요 · 내보내기로 백업</span>
-    <span style="margin-left:auto" class="k">v1.0</span>
+    <span id="sheetInfo">시트 미연결</span>
+    <span style="margin-left:auto" class="k">v1.2</span>
+    <nav class="family" aria-label="패밀리 사이트">
+      <span class="ft">패밀리 사이트</span>
+      <span class="here" aria-current="page">컷 아틀리에</span>
+      <a href="https://whdhrdus07-beep.github.io/free-hub/">무료 정보 허브</a>
+      <a href="https://whdhrdus07-beep.github.io/buildit-hub/">빌드잇 허브</a>
+      <a href="https://whdhrdus07-beep.github.io/kkoma-promptkit/">꼬마 프롬프트 제조기</a>
+      <a href="https://hwani-portfolio.vercel.app">포트폴리오</a>
+    </nav>
   </footer>
 </div>
 
@@ -564,6 +625,57 @@
         </div>
       </div>
     </form>
+  </div>
+</div>
+
+<div class="modal" id="sheetModal" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="scrim" data-close-sheet></div>
+  <div class="sheet">
+    <button class="x" data-close-sheet aria-label="닫기">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h2 id="sTitle">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b9abff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.6a4.2 4.2 0 0 0 6 .5l2.4-2.4a4.2 4.2 0 0 0-6-6l-1.3 1.3"/><path d="M14 10.4a4.2 4.2 0 0 0-6-.5L5.6 12.3a4.2 4.2 0 0 0 6 6l1.3-1.3"/></svg>
+      구글 시트 연결
+    </h2>
+    <p class="sub">어디서 열어도 같은 레시피를 보고 담을 수 있게, 내 구글 시트와 이어요. 링크와 비밀코드는 이 브라우저에만 저장돼요.</p>
+
+    <form class="form" id="sheetForm" novalidate>
+      <div class="field">
+        <span>웹 앱 URL <em>*</em></span>
+        <input type="text" name="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec" />
+        <span class="hint">Apps Script를 웹 앱으로 배포하면 나오는 <b>.../exec</b> 주소요.</span>
+      </div>
+      <div class="field" id="pinField">
+        <span>비밀코드</span>
+        <input type="password" name="pin" autocomplete="new-password" maxlength="24" placeholder="Apps Script에 정한 ATELIER_PIN" />
+        <span class="hint">새 코드를 시트에 쓸 때만 써요. 비밀코드 하나로 저장·수정·삭제를 막아요.</span>
+      </div>
+      <div class="field" id="pinSaved" hidden>
+        <span>비밀코드</span>
+        <div class="pinrow"><b style="font-size:13px">🔒 저장됨</b><button class="btn" type="button" id="pinChange">🔑 코드 변경</button></div>
+      </div>
+    </form>
+
+    <div class="sstatus" id="sheetStatus">아직 연결하지 않았어요.</div>
+
+    <details style="margin-top:12px">
+      <summary class="hint" style="cursor:pointer">처음 한 번만 하면 되는 준비 (3단계)</summary>
+      <ol class="ssteps">
+        <li><a href="https://docs.google.com/spreadsheets/d/1GOJVMjmUNXNnHUTbZhhy90Nom3zjKPsUPIlQggDEhG8/edit" target="_blank" rel="noopener noreferrer">「Cut Atelier 레시피」 시트</a>를 열고 <b>확장 프로그램 &gt; Apps Script</b>를 눌러요.</li>
+        <li><a href="https://raw.githubusercontent.com/whdhrdus07-beep/cut-atelier/main/apps_script/atelier.gs" target="_blank" rel="noopener noreferrer">atelier.gs</a> 내용을 그대로 붙여넣고, 윗부분 <code>ATELIER_PIN</code>의 <code>여기에_원하는_핀번호</code>만 내 비밀코드로 바꿔 저장해요.</li>
+        <li><b>배포 &gt; 새 배포 &gt; 웹 앱</b>(실행: 나 · 액세스: 모든 사용자)으로 배포하고, 나온 <code>.../exec</code> 주소를 위 칸에 넣어요.</li>
+      </ol>
+    </details>
+
+    <div class="actions">
+      <button class="btn" type="button" id="sheetTest">연결 확인</button>
+      <button class="btn" type="button" id="sheetUnlink">연결 해제</button>
+      <div class="right">
+        <button class="btn" type="button" data-close-sheet>닫기</button>
+        <button class="btn btn--primary" type="button" id="sheetSave">저장</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -758,13 +870,24 @@ const TOOL_META = {
 const KEY_ITEMS = 'cutatelier.v1.items';
 const KEY_FAVS  = 'cutatelier.v1.favs';
 const KEY_PARAMS= 'cutatelier.v1.params';
+const KEY_SHEET_URL = 'cutatelier.v1.sheet.url';
+const KEY_SHEET_PIN = 'cutatelier.v1.sheet.pin';
+const KEY_SHARED = 'cutatelier.v1.shared';
+const KEY_OUTBOX = 'cutatelier.v1.outbox';
 
 const state = {
   filter: 'all',
   query: '',
   favs: new Set(readJSON(KEY_FAVS, [])),
   mine: readJSON(KEY_ITEMS, []),
-  params: readJSON(KEY_PARAMS, {})
+  params: readJSON(KEY_PARAMS, {}),
+  sheetUrl: String(readJSON(KEY_SHEET_URL, '') || ''),
+  pin: String(readJSON(KEY_SHEET_PIN, '') || ''),
+  shared: readJSON(KEY_SHARED, []),
+  outbox: readJSON(KEY_OUTBOX, []),
+  lastSync: null,
+  lastErr: '',
+  pinEdit: false
 };
 
 function readJSON(k, fallback){
@@ -779,7 +902,12 @@ function allItems(){
   const rest = SEED.filter(r => !r.featured);
   // 새로 추가한 코드는 1호 다음, 최신 먼저
   const mine = [...state.mine].reverse();
-  return [...featured, ...mine, ...rest];
+  const mineIds = new Set(mine.map(i => i.id));
+  // 시트에서 불러온 공용 레시피는 내 것 뒤에
+  const shared = (state.shared || [])
+    .filter(s => s && s.title && !mineIds.has(s.id))
+    .map(s => ({ ...s, shared: true, preview: s.preview || 'code' }));
+  return [...featured, ...mine, ...shared, ...rest];
 }
 
 function paramsOf(item){
@@ -831,12 +959,13 @@ function highlight(src){
 }
 
 let toastTimer = null;
-function toast(msg){
+function toast(msg, opts){
   const el = $('#toast');
   $('#toastMsg').textContent = msg;
+  el.classList.toggle('bad', !!(opts && opts.bad));
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
 }
 
 async function copyText(text, btn){
@@ -1365,7 +1494,7 @@ function cardHTML(item, idx){
   const isFav = state.favs.has(item.id);
   const vals = paramsOf(item);
   const code = fillCode(item, vals);
-  const mine = !SEED.some(s => s.id === item.id);
+  const mine = !SEED.some(s => s.id === item.id) && !item.shared;
 
   const catBadge = (item.category && item.category !== tool.label)
     ? `<span class="badge cat">${esc(item.category)}</span>` : '';
@@ -1374,6 +1503,7 @@ function cardHTML(item, idx){
       <span class="badge ${tool.cls}"><i></i>${esc(tool.label)}</span>
       ${catBadge}
       ${item.featured ? '<span class="badge new">1호 등록</span>' : ''}
+      ${item.shared ? '<span class="badge sheet"><i></i>시트 공용</span>' : ''}
       ${mine ? '<span class="badge new">내가 추가</span>' : ''}
       ${item.property ? `<span class="badge cat">${esc(item.property)}</span>` : ''}
       <button class="fav" data-fav="${esc(item.id)}" aria-pressed="${isFav}" aria-label="즐겨찾기 ${isFav ? '해제' : '추가'}">${isFav ? '★' : '☆'}</button>
@@ -1408,8 +1538,8 @@ function cardHTML(item, idx){
   }else if(item.preview === 'code'){
     bodyInner += `<div class="preview" style="aspect-ratio:auto;display:grid;place-items:center;padding:18px;background:radial-gradient(300px 120px at 50% 0%, rgba(157,139,255,.12), transparent 70%),#08080d">
         <div style="text-align:center">
-          <div style="font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#8d7bff">MY RECIPE</div>
-          <div style="font-size:12.5px;color:var(--muted);margin-top:6px">직접 추가한 코드 · 바로 복사해서 붙여넣으세요</div>
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#8d7bff">${item.shared ? 'SHEET RECIPE' : 'MY RECIPE'}</div>
+          <div style="font-size:12.5px;color:var(--muted);margin-top:6px">${item.shared ? '시트에서 불러온 공용 코드 · 어디서 열어도 같아요' : '직접 추가한 코드 · 바로 복사해서 붙여넣으세요'}</div>
         </div>
       </div>`;
   }else{
@@ -1614,6 +1744,10 @@ let lastFocus = null;
 
 function openModal(){
   lastFocus = document.activeElement;
+  const sub = $('#modal .sub');
+  if(sub) sub.textContent = sheetReady()
+    ? '익스프레션·프리셋·단축키 뭐든 좋아요. 저장하면 이 브라우저와 연결된 구글 시트에 같이 남아요.'
+    : '익스프레션·프리셋·단축키 뭐든 좋아요. 저장하면 바로 이 브라우저에 남아요.';
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
   setTimeout(() => { const t = $('#addForm [name=title]'); if(t) t.focus(); }, 40);
@@ -1627,7 +1761,7 @@ function closeModal(){
 $('#btnAdd').addEventListener('click', openModal);
 $$('[data-close]', modal).forEach(el => el.addEventListener('click', closeModal));
 
-$('#addForm').addEventListener('submit', e => {
+$('#addForm').addEventListener('submit', async e => {
   e.preventDefault();
   const fd = new FormData(e.target);
   const title = String(fd.get('title') || '').trim();
@@ -1648,7 +1782,8 @@ $('#addForm').addEventListener('submit', e => {
     memo: String(fd.get('memo') || '').trim(),
     tip: String(fd.get('property') || 'Alt+클릭 → 속성').trim(),
     preview: 'code',
-    code: String(fd.get('code') || '').trim() || '// 여기에 코드를 적어 주세요'
+    code: String(fd.get('code') || '').trim() || '// 여기에 코드를 적어 주세요',
+    createdAt: new Date().toISOString()
   };
   state.mine.push(item);
   writeJSON(KEY_ITEMS, state.mine);
@@ -1658,8 +1793,357 @@ $('#addForm').addEventListener('submit', e => {
   state.query = '';
   $('#q').value = '';
   render();
-  toast('저장했어요 · 맨 위에 붙였어요');
   window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if(!sheetReady()){
+    toast('저장했어요 · 맨 위에 붙였어요');
+    return;
+  }
+  // 시트와 연결돼 있으면 같이 올려 두고, 막히면 이 브라우저에 담아 뒀다가 다시 보내요.
+  try{
+    await sheetPost({ action: 'add', item: sheetItem(item) });
+    state.lastErr = '';
+    toast('저장했어요 · 시트에도 올렸어요');
+  }catch(err){
+    const code = (err && err.code) || '';
+    if(code === 'pin_mismatch' || code === 'pin_not_set'){
+      toast(sheetErrText(code), { bad: true });
+      openSheet();
+      return;
+    }
+    state.outbox = [sheetItem(item), ...state.outbox].slice(0, 30);
+    writeJSON(KEY_OUTBOX, state.outbox);
+    toast('시트로는 못 보냈어요 · 이 브라우저에 저장해 두고 연결되면 다시 보내요', { bad: true });
+  }
+});
+
+/* =========================================================
+   google sheet sync · Cut Atelier 레시피
+   ========================================================= */
+const SHEET_DOC_URL = 'https://docs.google.com/spreadsheets/d/1GOJVMjmUNXNnHUTbZhhy90Nom3zjKPsUPIlQggDEhG8/edit';
+
+function sheetReady(){
+  return /^https?:\/\/\S+/i.test(String(state.sheetUrl || '').trim());
+}
+function sheetEndpoint(){ return String(state.sheetUrl || '').trim(); }
+
+function sheetItem(it){
+  return {
+    id: it.id,
+    title: it.title,
+    tool: it.tool || 'ae',
+    category: it.category || '',
+    property: it.property || '',
+    desc: it.desc || '',
+    code: it.code || '',
+    note: it.note || it.memo || '',
+    createdAt: it.createdAt || ''
+  };
+}
+
+function toShared(raw){
+  if(!raw || !raw.title) return null;
+  return {
+    id: String(raw.id || ('sheet-row-' + (raw.row || ''))),
+    tool: ['ae', 'pr', 'tip'].includes(raw.tool) ? raw.tool : 'ae',
+    category: raw.category || '익스프레션',
+    property: raw.property || '',
+    title: String(raw.title).slice(0, 120),
+    desc: raw.desc || '',
+    memo: raw.note || '',
+    tip: raw.property || '시트 공용 레시피',
+    preview: 'code',
+    code: raw.code || '// ' + raw.title,
+    shared: true,
+    row: raw.row || null,
+    createdAt: raw.createdAt || ''
+  };
+}
+
+function sheetErrText(code){
+  const c = String(code || '');
+  if(c === 'pin_not_set') return 'Apps Script에 비밀코드(ATELIER_PIN)를 아직 안 정했어요. atelier.gs에서 정하고 새 버전으로 배포해 주세요.';
+  if(c === 'pin_mismatch') return '비밀코드가 맞지 않아요. 🔑 코드 변경으로 다시 넣어 주세요.';
+  if(/^HTTP \d/.test(c)) return '웹 앱이 응답하지 않아요. 주소가 .../exec 인지, 액세스가 모든 사용자인지 확인해 주세요.';
+  if(!c) return '연결을 확인하지 못했어요.';
+  return c;
+}
+
+async function sheetFetchList(){
+  const u = new URL(sheetEndpoint());
+  u.searchParams.set('action', 'list');
+  u.searchParams.set('t', String(Date.now()));
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 15000);
+  try{
+    const r = await fetch(u.toString(), { cache: 'no-store', redirect: 'follow', signal: ctl.signal });
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    if(!d || d.ok !== true){
+      const err = new Error((d && d.error) || '시트가 오류를 돌려줬어요');
+      err.code = (d && d.error) || '';
+      throw err;
+    }
+    return Array.isArray(d.items) ? d.items : [];
+  }catch(err){
+    if(err && err.code) throw err;          // 시트가 준 오류는 그대로 알려요
+    return await sheetJsonp();              // 그 외(CORS 등)는 JSONP로 한 번 더
+  }finally{
+    clearTimeout(timer);
+  }
+}
+
+function sheetJsonp(){
+  return new Promise((resolve, reject) => {
+    const cb = '__atelierSheet' + Date.now().toString(36);
+    const s = document.createElement('script');
+    let done = false;
+    const timer = setTimeout(() => finish(new Error('시간이 너무 오래 걸려요')), 15000);
+    function finish(err, data){
+      if(done) return;
+      done = true;
+      clearTimeout(timer);
+      try{ delete window[cb]; }catch(e){ window[cb] = undefined; }
+      if(s.parentNode) s.parentNode.removeChild(s);
+      if(err) reject(err); else resolve(data);
+    }
+    window[cb] = d => {
+      if(!d || d.ok !== true){
+        const err = new Error((d && d.error) || '시트가 오류를 돌려줬어요');
+        err.code = (d && d.error) || '';
+        finish(err);
+      }else{
+        finish(null, Array.isArray(d.items) ? d.items : []);
+      }
+    };
+    s.onerror = () => finish(new Error('주소를 열지 못했어요'));
+    const u = new URL(sheetEndpoint());
+    u.searchParams.set('action', 'list');
+    u.searchParams.set('callback', cb);
+    u.searchParams.set('t', String(Date.now()));
+    s.src = u.toString();
+    document.head.appendChild(s);
+  });
+}
+
+// Apps Script 는 Content-Type 이 text/plain 이면 CORS 사전 요청(OPTIONS) 없이 POST 를 받아요.
+async function sheetPost(payload){
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 20000);
+  try{
+    const r = await fetch(sheetEndpoint(), {
+      method: 'POST',
+      body: JSON.stringify({ ...payload, pin: state.pin }),
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      redirect: 'follow',
+      signal: ctl.signal
+    });
+    const d = await r.json();
+    if(!d || d.ok !== true){
+      const err = new Error((d && d.error) || '저장을 거절했어요');
+      err.code = (d && d.error) || '';
+      throw err;
+    }
+    return d;
+  }finally{
+    clearTimeout(timer);
+  }
+}
+
+async function flushOutbox(){
+  if(!sheetReady() || !state.outbox.length) return;
+  const keep = [];
+  let sent = 0;
+  for(const it of state.outbox){
+    try{ await sheetPost({ action: 'add', item: it }); sent++; }
+    catch(e){ keep.push(it); }
+  }
+  state.outbox = keep;
+  writeJSON(KEY_OUTBOX, keep);
+  if(sent) toast('저장해 둔 코드 ' + sent + '개를 시트에 보냈어요');
+}
+
+async function loadShared(quiet){
+  if(!sheetReady()){ paintSheetUI(); return false; }
+  try{
+    if(state.outbox.length) await flushOutbox();
+    const rows = await sheetFetchList();
+    state.shared = rows.map(toShared).filter(Boolean);
+    writeJSON(KEY_SHARED, state.shared);
+    state.lastErr = '';
+    state.lastSync = new Date();
+    paintSheetUI();
+    render();
+    if(!quiet) toast('시트에서 ' + state.shared.length + '개 불러왔어요');
+    return true;
+  }catch(err){
+    state.lastErr = (err && err.code) || (err && err.message) || 'error';
+    paintSheetUI();
+    if(!quiet) toast('시트를 못 읽었어요 · ' + sheetErrText(state.lastErr), { bad: true });
+    return false;
+  }
+}
+
+function paintSheetUI(){
+  const dot = $('#sheetDot');
+  if(dot) dot.hidden = !sheetReady();
+  const rf = $('#btnSheetRefresh');
+  if(rf) rf.hidden = !sheetReady();
+  const info = $('#sheetInfo');
+  if(info) info.textContent = sheetReady() ? ('시트 연결됨 · 공용 ' + (state.shared || []).length + '개') : '시트 미연결';
+  paintSheetPanel();
+}
+
+function paintSheetPanel(){
+  const f = $('#sheetForm');
+  if(!f) return;
+  if(document.activeElement !== f.elements.url) f.elements.url.value = state.sheetUrl;
+  const hasPin = !!String(state.pin || '').trim();
+  $('#pinField').hidden = hasPin && !state.pinEdit;
+  $('#pinSaved').hidden = !(hasPin && !state.pinEdit);
+  const st = $('#sheetStatus');
+  st.className = 'sstatus';
+  if(!sheetReady()){
+    st.innerHTML = '아직 연결하지 않았어요. 아래 <b>3단계</b>를 한 번만 해 두면 어디서든 같은 레시피를 써요.';
+    return;
+  }
+  if(state.lastErr){
+    st.classList.add('bad');
+    st.innerHTML = '<b>연결을 확인하지 못했어요.</b> ' + esc(sheetErrText(state.lastErr));
+    return;
+  }
+  st.classList.add('ok');
+  const when = state.lastSync
+    ? state.lastSync.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })
+    : '';
+  st.innerHTML = '<b>연결됨</b> · 공용 레시피 <b>' + (state.shared || []).length + '개</b>' + (when ? ' · ' + when + ' 확인' : '');
+}
+
+const sheetModal = $('#sheetModal');
+
+function openSheet(){
+  state.pinEdit = false;
+  sheetModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  paintSheetPanel();
+}
+function closeSheet(){
+  sheetModal.classList.remove('open');
+  document.body.style.overflow = '';
+  state.pinEdit = false;
+  paintSheetPanel();
+}
+
+$('#btnSheet').addEventListener('click', openSheet);
+$$('[data-close-sheet]', sheetModal).forEach(el => el.addEventListener('click', closeSheet));
+
+$('#btnSheetRefresh').addEventListener('click', async () => {
+  if(!sheetReady()){ openSheet(); return; }
+  const b = $('#btnSheetRefresh');
+  b.disabled = true;
+  await loadShared(false);
+  b.disabled = false;
+});
+
+$('#pinChange').addEventListener('click', () => {
+  state.pinEdit = true;
+  paintSheetPanel();
+  $('#sheetForm [name=pin]').focus();
+});
+
+$('#sheetSave').addEventListener('click', async () => {
+  const f = $('#sheetForm');
+  const url = String(f.elements.url.value || '').trim();
+  const pinInput = String(f.elements.pin.value || '').trim();
+  if(url && !/^https?:\/\/\S+/i.test(url)){
+    toast('웹 앱 주소는 https://script.google.com/…/exec 형태로 넣어 주세요', { bad: true });
+    f.elements.url.focus();
+    return;
+  }
+  const btn = $('#sheetSave');
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '확인 중…';
+  try{
+    state.sheetUrl = url;
+    if(pinInput) state.pin = pinInput;
+    state.pinEdit = false;
+    writeJSON(KEY_SHEET_URL, state.sheetUrl);
+    writeJSON(KEY_SHEET_PIN, state.pin);
+    if(!url){
+      state.shared = [];
+      writeJSON(KEY_SHARED, []);
+      state.lastErr = '';
+      paintSheetUI();
+      render();
+      toast('시트 연결을 해제했어요');
+      return;
+    }
+    const rows = await sheetFetchList();
+    state.shared = rows.map(toShared).filter(Boolean);
+    writeJSON(KEY_SHARED, state.shared);
+    state.lastErr = '';
+    state.lastSync = new Date();
+    paintSheetUI();
+    render();
+    closeSheet();
+    toast('시트에 연결했어요 · 공용 ' + state.shared.length + '개');
+    if(state.outbox.length) flushOutbox();
+  }catch(err){
+    state.lastErr = (err && err.code) || (err && err.message) || 'error';
+    paintSheetPanel();
+    toast('연결하지 못했어요 · ' + sheetErrText(state.lastErr), { bad: true });
+  }finally{
+    btn.disabled = false;
+    btn.textContent = label || '저장';
+  }
+});
+
+$('#sheetTest').addEventListener('click', async () => {
+  const b = $('#sheetTest');
+  const f = $('#sheetForm');
+  const url = String(f.elements.url.value || '').trim();
+  if(!/^https?:\/\/\S+/i.test(url)){
+    toast('웹 앱 주소를 먼저 넣어 주세요', { bad: true });
+    f.elements.url.focus();
+    return;
+  }
+  const before = state.sheetUrl;
+  state.sheetUrl = url;
+  b.disabled = true;
+  b.textContent = '확인 중…';
+  try{
+    const rows = await sheetFetchList();
+    state.lastErr = '';
+    state.lastSync = new Date();
+    toast('연결됐어요 · 레시피 ' + rows.filter(r => r && r.title).length + '개');
+  }catch(err){
+    state.lastErr = (err && err.code) || (err && err.message) || 'error';
+    toast(sheetErrText(state.lastErr), { bad: true });
+  }finally{
+    state.sheetUrl = before;
+    b.disabled = false;
+    b.textContent = '연결 확인';
+    paintSheetPanel();
+  }
+});
+
+$('#sheetUnlink').addEventListener('click', () => {
+  state.sheetUrl = '';
+  state.pin = '';
+  state.shared = [];
+  state.outbox = [];
+  state.lastErr = '';
+  state.lastSync = null;
+  state.pinEdit = false;
+  writeJSON(KEY_SHEET_URL, '');
+  writeJSON(KEY_SHEET_PIN, '');
+  writeJSON(KEY_SHARED, []);
+  writeJSON(KEY_OUTBOX, []);
+  $('#sheetForm').reset();
+  paintSheetUI();
+  render();
+  toast('시트 연결을 해제했어요');
 });
 
 /* =========================================================
@@ -1738,9 +2222,10 @@ $('#fileIn').addEventListener('change', e => {
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape'){
     if(modal.classList.contains('open')) closeModal();
+    else if(sheetModal.classList.contains('open')) closeSheet();
     else if(document.activeElement === $('#q') && $('#q').value){ $('#q').value = ''; state.query = ''; render(); }
   }
-  if(e.key === '/' && document.activeElement !== $('#q') && !modal.classList.contains('open')){
+  if(e.key === '/' && document.activeElement !== $('#q') && !modal.classList.contains('open') && !sheetModal.classList.contains('open')){
     e.preventDefault();
     $('#q').focus();
   }
@@ -1748,6 +2233,8 @@ document.addEventListener('keydown', e => {
 
 /* boot */
 render();
+paintSheetUI();
+if(sheetReady()) loadShared(true);
 </script>
 </body>
 </html>
