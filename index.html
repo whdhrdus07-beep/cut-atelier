@@ -1080,8 +1080,8 @@ const DRAW = {
       const x = cx + q[0], y = cy + q[1];
       if(prev){
         const a = 1 - j / N;
-        ctx.strokeStyle = 'rgba(157,139,255,' + (0.05 + a * 0.55).toFixed(3) + ')';
-        ctx.lineWidth = 1.2 + a * 1.4;
+        ctx.strokeStyle = 'rgba(120,240,205,' + (0.05 + a * 0.6).toFixed(3) + ')';
+        ctx.lineWidth = 1.4 + a * 1.6;
         ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(x, y); ctx.stroke();
       }
       prev = [x, y];
