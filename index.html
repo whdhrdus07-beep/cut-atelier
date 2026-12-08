@@ -598,11 +598,11 @@ const SEED = [
     category: '익스프레션',
     property: 'Position (위치)',
     title: '천천히 랜덤좌표 두둥실 부유',
-    desc: '일정 주기마다 새 랜덤 좌표를 한 점 뽑고, ease로 그 사이를 미끄러지듯 옮겨가는 진짜 랜덤 부유. 사인파처럼 같은 자리만 맴돌지 않고 매번 다른 곳으로 천천히 떠내려가요.',
+    desc: '일정 주기마다 새 랜덤 좌표를 하나 뽑고, ease로 그 사이를 미끄러지듯 옮겨가는 진짜 랜덤 부유. 사인파처럼 같은 자리만 맴돌지 않고 매번 다른 곳으로 천천히 떠내려가요.',
     memo: 'seedRandom(i, true)가 좌표를 시간과 상관없이 고정해 줘서 재생할 때마다·렌더할 때마다 궤적이 똑같이 나와요. dur를 6~8초로 늘리면 물 위에 뜬 듯 더 느릿해지고, amp를 40 이상으로 올리면 카메라가 크게 도는 느낌. 3D 레이어에서 Z축까지 떠다니게 하려면 random([-amp, -amp, -amp], [amp, amp, amp])처럼 세 개씩 넣으세요.',
     tip: 'Alt+클릭 → Position',
     preview: 'float',
-    code: 'dur = {dur}; amp = {amp};\ni = Math.floor(time / dur);\nu = (time - i * dur) / dur;\nseedRandom(i, true);     p1 = random([-amp, -amp], [amp, amp]);\nseedRandom(i + 1, true); p2 = random([-amp, -amp], [amp, amp]);\nvalue + ease(u, 0, 1, p1, p2)',
+    code: 'dur = {dur}; amp = {amp};\ni = Math.floor(time / dur);\nu = (time - i * dur) / dur;\nseedRandom(i, true);\np1 = random([-amp, -amp], [amp, amp]);\nseedRandom(i + 1, true);\np2 = random([-amp, -amp], [amp, amp]);\nvalue + ease(u, 0, 1, p1, p2)',
     params: [
       { key: 'dur', label: 'dur · 이동 주기', min: 1.5, max: 8, step: 0.1, value: 3.5, unit: '초' },
       { key: 'amp', label: 'amp · 부유 반경', min: 5, max: 60, step: 1, value: 22, unit: 'px' }
@@ -1055,6 +1055,19 @@ const DRAW = {
     ctx.fillStyle = 'rgba(255,255,255,.05)';
     for(let gx = 10; gx < w; gx += 22) for(let gy = 10; gy < h; gy += 22) ctx.fillRect(gx, gy, 1.4, 1.4);
 
+    // 원래 자리(중심)
+    ctx.setLineDash([3, 4]);
+    ctx.strokeStyle = 'rgba(255,255,255,.14)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(cx - w * .31, cy - h * .25, w * .62, h * .5);
+    ctx.setLineDash([]);
+
+    // 떠다니는 장면
+    ctx.save();
+    ctx.translate(cx + cur[0], cy + cur[1]);
+    drawScene(ctx, w * .62, h * .5, 'rgba(255,255,255,.75)', 'FLOAT');
+    ctx.restore();
+
     // 지나온 궤적
     const span = Math.min(2.4, dur * 1.2);
     const N = 44;
@@ -1089,12 +1102,6 @@ const DRAW = {
     ctx.moveTo(nx, ny - 9); ctx.lineTo(nx, ny - 6);
     ctx.moveTo(nx, ny + 6); ctx.lineTo(nx, ny + 9);
     ctx.stroke();
-
-    // 떠다니는 장면
-    ctx.save();
-    ctx.translate(cx + cur[0], cy + cur[1]);
-    drawScene(ctx, w * .62, h * .5, 'rgba(255,255,255,.75)', 'FLOAT');
-    ctx.restore();
 
     ctx.fillStyle = 'rgba(157,139,255,.95)';
     ctx.beginPath(); ctx.arc(cx + cur[0], cy + cur[1], 2.4, 0, Math.PI * 2); ctx.fill();
