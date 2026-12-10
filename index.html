@@ -757,7 +757,7 @@
         <textarea name="point" placeholder="왜 웃긴지, 어떻게 변주해 쓸 수 있는지" style="min-height:104px"></textarea>
       </div>
       <div class="actions">
-        <span class="hint" id="sceneFormHint">저장하면 맨 앞에 붙어요</span>
+        <span class="hint" id="sceneFormHint">저장하면 묘사 장면 목록에 담겨요</span>
         <div class="right">
           <button type="button" class="btn" data-close-scene>취소</button>
           <button type="submit" class="btn btn--primary">저장</button>
@@ -2107,7 +2107,7 @@ function openSceneModal(id){
     form.elements.point.value = s.point || '';
   }
   $('#scTitle').innerHTML = '<span aria-hidden="true" style="font-size:16px">🎭</span> ' + (s ? '장면 수정' : '새 장면');
-  $('#sceneFormHint').textContent = s ? '수정 내용은 바로 저장돼요' : '저장하면 맨 앞에 붙어요';
+  $('#sceneFormHint').textContent = s ? '수정 내용은 바로 저장돼요' : '저장하면 묘사 장면 목록에 담겨요';
   sceneLastFocus = document.activeElement;
   sceneModal.classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -2239,7 +2239,7 @@ $('#sceneForm').addEventListener('submit', e => {
   $('#q').value = '';
   if(state.tab !== 'scenes') switchTab('scenes'); else render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  toast('장면을 저장했어요 · 맨 앞에 붙였어요');
+  toast('장면을 저장했어요 · 목록에 담았어요');
 });
 $$('[data-close]', modal).forEach(el => el.addEventListener('click', closeModal));
 
