@@ -157,6 +157,7 @@
     grid-template-columns:repeat(auto-fill, minmax(336px,1fr));
     align-items:start;
   }
+  body[data-tab="scenes"] .grid{grid-template-columns:repeat(auto-fill, minmax(430px,1fr))}
 
   .card{
     position:relative;
@@ -489,8 +490,8 @@
   .icobtn[data-sdel]:hover{color:#ff9fae;border-color:rgba(255,122,144,.35);background:rgba(255,122,144,.08)}
   .scard .title{font-size:16.5px}
   .scard--lead .title{font-size:19px}
-  .src{display:flex;align-items:center;gap:6px;margin:-2px 0 0;font-size:11.8px;color:var(--muted-2);line-height:1.5}
-  .src .eb{font-size:12px;flex:none}
+  .src{display:flex;align-items:baseline;gap:7px;margin:-2px 0 0;font-size:11.8px;color:var(--muted-2);line-height:1.5}
+  .src .eb{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:#8d7bff;flex:none}
   .tags{display:flex;flex-wrap:wrap;gap:5px}
   .tags .tg{
     font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.02em;
@@ -1998,7 +1999,7 @@ function sceneCardHTML(s){
       </div>
     </div>
     <h3 class="title">${s.no ? `<span class="no">${esc(s.no)}</span>` : ''}${esc(s.title)}</h3>
-    ${s.source ? `<p class="src"><span class="eb" aria-hidden="true">📺</span>${esc(s.source)}</p>` : ''}
+    ${s.source ? `<p class="src"><span class="eb">출처</span>${esc(s.source)}</p>` : ''}
     ${tags.length ? `<div class="tags">${tags.map(t => `<button class="tg" data-stag="${esc(t)}" title="${esc(t)} 태그로 보기">#${esc(t)}</button>`).join('')}</div>` : ''}
     <div class="sblocks">
       ${s.situation ? `<div class="sblock"><div class="lbl"><span aria-hidden="true">💬</span>상황·대사</div><p>${esc(s.situation)}</p></div>` : ''}
@@ -2074,6 +2075,7 @@ function renderScenes(){
 }
 
 function render(){
+  document.body.dataset.tab = state.tab;
   if(state.tab === 'scenes') return renderScenes();
   return renderRecipes();
 }
