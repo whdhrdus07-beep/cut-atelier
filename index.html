@@ -1023,11 +1023,12 @@ const SEED_SCENES = [
     id: 'scene-store-greeting',
     no: '02',
     seed: true,
-    title: '편의점 은신 중 좀비와 눈 마주치고 "어서 오세요" 발사',
+    rev: 2,
+    title: '물안경 쓰고 편의점 은신 중 좀비와 눈 마주치고 "어서 오세요" 발사',
     source: 'AI 드라마 · 세상이 망하니 살맛납니다',
     tags: ['좀비', 'B급 코미디', '직업병', '상황극'],
-    situation: '편의점 안에 숨어 있다가 밖의 좀비와 눈이 마주치자, 반사적으로 문 두드리는 소리에 맞춰 "어서 오세요"를 외쳐 버려서 들킴',
-    point: '들키면 끝장인 긴장 상태에서도 몸에 밴 알바생 직업병·일상 반사가 먼저 튀어나와 스스로 위기를 불러오는 자폭 개그. 위기 상황에서 자동반사 습관 하나로 분위기를 깨는 숏폼·상황극에 써먹기 좋음.'
+    situation: '비장하게 물안경까지 쓰고 편의점 안에 숨어 있다가 밖의 좀비와 눈이 마주치자, 반사적으로 문 두드리는 소리에 맞춰 "어서 오세요"를 외쳐 버려서 들킴',
+    point: '물안경이라는 어이없는 아포칼립스 장비(비주얼 갭)로 이미 웃음을 깔아 둔 상태에서, 들키면 끝장인 긴장감과 알바생 직업병 자동반사("어서 오세요")가 겹치며 터지는 이중 자폭 개그. 심각한 상황에 뜬금없는 소품 하나 + 일상 습관을 얹는 숏폼·상황극에 써먹기 좋음.'
   },
   {
     id: 'scene-bgm-flip-6s',
@@ -1113,6 +1114,12 @@ function loadScenes(){
     const cur = byId.get(seed.id);
     if(!cur){ dirty = true; return cloneScene(seed); }
     if(seed.no && cur.no !== seed.no){ cur.no = seed.no; dirty = true; }
+    // 시드 내용을 고쳐 rev를 올렸을 때는, 손대지 않은 사본만 새 내용으로 맞춰요.
+    // 내가 수정한 사본(cur.edited)은 그대로 둬요.
+    if(seed.rev && (cur.rev || 1) < seed.rev && !cur.edited){
+      ['title', 'source', 'tags', 'situation', 'point', 'rev'].forEach(k => { cur[k] = cloneScene({ v: seed[k] }).v; });
+      dirty = true;
+    }
     return cur;
   });
   // 내가 추가한 장면은 앞 시드들 뒤에, 저장된 순서 그대로
@@ -2244,6 +2251,7 @@ $('#sceneForm').addEventListener('submit', e => {
     const s = state.scenes.find(x => x.id === editId);
     if(!s){ toast('장면을 찾지 못했어요'); closeSceneModal(); return; }
     Object.assign(s, payload);
+    if(s.seed) s.edited = true;
     saveScenes();
     closeSceneModal();
     render();
