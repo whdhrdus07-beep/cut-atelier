@@ -435,6 +435,85 @@
   .famrow a.on{color:#0d0b1a;font-weight:750;border-color:transparent;background:linear-gradient(160deg,#b7aaff,#8f7bff 60%,#7560f0);box-shadow:0 6px 18px -10px rgba(140,120,255,.9)}
   .famrow a .e{font-size:12px;line-height:1}
 
+  /* ---------- 상단 탭 ---------- */
+  .tabs{
+    max-width:1200px;margin:12px auto 0;display:flex;gap:4px;padding:4px;width:max-content;max-width:100%;
+    border:1px solid var(--line-soft);border-radius:13px;background:rgba(14,14,21,.72);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+  }
+  .tabs .tab{
+    display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:9px;
+    border:1px solid transparent;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;
+    transition:color .16s, background .16s, border-color .16s, box-shadow .16s;
+  }
+  .tabs .tab:hover{color:var(--text);background:rgba(255,255,255,.045)}
+  .tabs .tab[aria-selected="true"]{
+    color:#0d0b1a;border-color:transparent;
+    background:linear-gradient(160deg,#b7aaff,#8f7bff 62%,#7560f0);
+    box-shadow:0 8px 20px -12px rgba(140,120,255,.95), inset 0 1px 0 rgba(255,255,255,.32);
+  }
+  .tabs .tab .e{font-size:14px;line-height:1}
+  .tabs .tab .n{
+    font-family:var(--mono);font-size:10.5px;font-weight:700;padding:1px 5px;border-radius:99px;
+    background:rgba(255,255,255,.09);color:var(--muted);
+  }
+  .tabs .tab[aria-selected="true"] .n{background:rgba(13,11,26,.16);color:rgba(13,11,26,.72)}
+
+  /* ---------- 묘사 장면 ---------- */
+  .scard{
+    position:relative;border:1px solid var(--line-soft);border-radius:var(--radius);
+    background:linear-gradient(178deg, rgba(23,22,34,.96), rgba(15,15,23,.99));
+    box-shadow:var(--shadow);padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px;
+    transition:border-color .2s, box-shadow .2s, transform .2s;
+  }
+  .scard:hover{border-color:rgba(157,139,255,.3)}
+  .scard--lead{
+    grid-column:1/-1;border-color:rgba(157,139,255,.42);padding:18px;
+    background:
+      radial-gradient(600px 240px at 0% 0%, rgba(214,155,255,.14), transparent 65%),
+      linear-gradient(178deg, rgba(28,25,45,.98), rgba(15,15,24,.99));
+    box-shadow:0 30px 80px -44px rgba(150,110,255,.7), var(--shadow);
+  }
+  .scard--lead::before{
+    content:"";position:absolute;inset:0 0 auto;height:2px;
+    background:linear-gradient(90deg, transparent, #d3a5ff, #9d8bff, transparent);opacity:.9;
+  }
+  .badge.scene{color:#e3b6ff;background:var(--pr-dim);border-color:rgba(214,155,255,.24)}
+  .head .sacts{margin-left:auto;display:flex;align-items:center;gap:2px}
+  .sacts .fav{margin-left:0}
+  .icobtn{
+    width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+    font-size:12px;color:var(--muted-2);border:1px solid transparent;transition:all .15s;
+  }
+  .icobtn:hover{color:var(--text);background:rgba(255,255,255,.05);border-color:var(--line)}
+  .icobtn[data-sdel]:hover{color:#ff9fae;border-color:rgba(255,122,144,.35);background:rgba(255,122,144,.08)}
+  .scard .title{font-size:16.5px}
+  .scard--lead .title{font-size:19px}
+  .src{display:flex;align-items:center;gap:6px;margin:-2px 0 0;font-size:11.8px;color:var(--muted-2);line-height:1.5}
+  .src .eb{font-size:12px;flex:none}
+  .tags{display:flex;flex-wrap:wrap;gap:5px}
+  .tags .tg{
+    font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.02em;
+    color:#c3b8f8;background:rgba(157,139,255,.1);border:1px solid rgba(157,139,255,.2);
+    border-radius:99px;padding:2px 8px;transition:all .15s;
+  }
+  .tags .tg:hover{color:#fff;background:rgba(157,139,255,.2);border-color:rgba(157,139,255,.45)}
+  .sblocks{display:grid;gap:9px}
+  .sblock{padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:rgba(8,8,13,.55)}
+  .sblock .lbl{
+    display:flex;align-items:center;gap:5px;margin-bottom:5px;
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#a99bff;
+  }
+  .sblock p{margin:0;font-size:13px;line-height:1.72;color:#dedbef;white-space:pre-wrap;word-break:keep-all}
+  .sblock--point{border-color:rgba(88,215,180,.2);background:rgba(10,22,20,.5)}
+  .sblock--point .lbl{color:#6fe3c2}
+  .sblock--point p{font-size:12.6px;line-height:1.72;color:#b6b4c8}
+  .scard .foot{margin-top:2px}
+  .scard .copy{margin-left:auto}
+  @media (min-width:820px){
+    .scard--lead .sblocks{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);align-items:start}
+  }
+
   /* ---------- 시트 연결 ---------- */
   .sdot{width:6px;height:6px;border-radius:50%;background:#5ee2a8;box-shadow:0 0 8px #5ee2a8;margin-left:1px}
   .sdot[hidden]{display:none}
@@ -472,6 +551,12 @@
     .grid{grid-template-columns:1fr;gap:13px}
     .card{padding:14px}
     .meta{display:none}
+    .tabs{margin-top:10px;padding:3px;border-radius:12px}
+    .tabs .tab{height:32px;padding:0 11px;font-size:12.5px;gap:5px}
+    .tabs .tab .n{font-size:10px;padding:0 4px}
+    .scard{padding:14px}
+    .scard--lead{padding:15px}
+    .scard--lead .title{font-size:17.5px}
     .row2{grid-template-columns:1fr}
     .card--featured .title{font-size:17.5px}
     pre.code{font-size:11.4px;max-height:240px}
@@ -529,16 +614,25 @@
         </button>
         <button class="btn btn--primary" id="btnAdd">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-          <span>새 코드</span>
+          <span id="btnAddLabel">새 코드</span>
         </button>
       </div>
     </div>
 
+    <div class="tabs" role="tablist" aria-label="보기 전환">
+      <button class="tab" role="tab" id="tabRecipes" aria-selected="true" aria-controls="grid">
+        <span class="e" aria-hidden="true">🎬</span>편집 레시피<span class="n" id="tabNRecipes">0</span>
+      </button>
+      <button class="tab" role="tab" id="tabScenes" aria-selected="false" aria-controls="grid">
+        <span class="e" aria-hidden="true">🎭</span>묘사 장면<span class="n" id="tabNScenes">0</span>
+      </button>
+    </div>
+
     <div class="bar">
-      <div class="chips" id="chips" role="group" aria-label="툴 필터"></div>
+      <div class="chips" id="chips" role="group" aria-label="필터"></div>
       <div class="meta">
-        <span class="live"><i></i>LIVE PREVIEW</span>
-        <span><b id="statCount">0</b> 레시피</span>
+        <span class="live"><i></i><span id="metaLive">LIVE PREVIEW</span></span>
+        <span><b id="statCount">0</b> <span id="statLabel">레시피</span></span>
       </div>
     </div>
   </header>
@@ -547,9 +641,9 @@
 
   <footer class="pfoot">
     <span class="k">CUT ATELIER</span>
-    <span>새로 추가한 코드와 ★는 이 브라우저(localStorage)에 저장돼요 · 내보내기로 백업</span>
+    <span>새로 추가한 코드·장면과 ★는 이 브라우저(localStorage)에 저장돼요 · 내보내기로 백업</span>
     <span id="sheetInfo">시트 미연결</span>
-    <span style="margin-left:auto" class="k">v1.2</span>
+    <span style="margin-left:auto" class="k">v1.3</span>
     <nav class="family" aria-label="패밀리 사이트">
       <span class="ft">패밀리 사이트</span>
       <span class="here" aria-current="page">컷 아틀리에</span>
@@ -621,6 +715,51 @@
         <span class="hint">저장하면 맨 위(1호 다음)에 붙어요</span>
         <div class="right">
           <button type="button" class="btn" data-close>취소</button>
+          <button type="submit" class="btn btn--primary">저장</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="sceneModal" role="dialog" aria-modal="true" aria-labelledby="scTitle">
+  <div class="scrim" data-close-scene></div>
+  <div class="sheet">
+    <button class="x" data-close-scene aria-label="닫기">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h2 id="scTitle">
+      <span aria-hidden="true" style="font-size:16px">🎭</span>
+      새 장면
+    </h2>
+    <p class="sub">영상이나 대본에 쓸 만한 장면·연출 패턴을 담아 두면 이 브라우저(localStorage)에 남아요.</p>
+    <form class="form" id="sceneForm" novalidate>
+      <input type="hidden" name="id" value="" />
+      <div class="field">
+        <span>제목 <em>*</em></span>
+        <input type="text" name="title" placeholder="예: 화장실에 좀비 확인 후 바로 문 닫기" required maxlength="70" />
+      </div>
+      <div class="field">
+        <span>출처</span>
+        <input type="text" name="source" placeholder="AI 드라마 · 작품명 / 연출 패턴 · 일반" maxlength="80" />
+      </div>
+      <div class="field">
+        <span>태그</span>
+        <input type="text" name="tags" placeholder="좀비, B급 코미디, 엇박자 (쉼표로 구분)" maxlength="120" />
+        <span class="hint">쉼표로 나누면 태그 필터 칩으로 따로 생겨요.</span>
+      </div>
+      <div class="field">
+        <span>상황·대사</span>
+        <textarea name="situation" placeholder="어떤 상황에서 무슨 말이 오갔는지, 줄바꿈으로 나눠도 좋아요" style="min-height:104px"></textarea>
+      </div>
+      <div class="field">
+        <span>연출·웃음 포인트</span>
+        <textarea name="point" placeholder="왜 웃긴지, 어떻게 변주해 쓸 수 있는지" style="min-height:104px"></textarea>
+      </div>
+      <div class="actions">
+        <span class="hint" id="sceneFormHint">저장하면 맨 앞에 붙어요</span>
+        <div class="right">
+          <button type="button" class="btn" data-close-scene>취소</button>
           <button type="submit" class="btn btn--primary">저장</button>
         </div>
       </div>
@@ -865,6 +1004,43 @@ const TOOL_META = {
 };
 
 /* =========================================================
+   CUT ATELIER — seed scenes (묘사 장면)
+   ========================================================= */
+const SEED_SCENES = [
+  {
+    id: 'scene-toilet-zombie',
+    no: '01',
+    seed: true,
+    lead: true,
+    title: '화장실에 좀비 확인 후 바로 문 닫기',
+    source: 'AI 드라마 · 세상이 망하니 살맛납니다',
+    tags: ['좀비', 'B급 코미디', '엇박자', '상황극'],
+    situation: '"무기 들고 화장실에 계시나요?" → "좀비가 걸어다니니 계시네" → (별일 아니라는 듯) 문 닫기',
+    point: '아포칼립스 긴장감을 한껏 올려놓고, 확인하자마자 지나치게 침착하고 뻔뻔한 현실 태도로 문을 닫아 버리는 엇박자 반전. AI 영상이나 숏폼 대본에서 "위기 상황 + 과하게 평온한 일상 대처" 공식으로 바로 변주해 쓰기 좋음.'
+  },
+  {
+    id: 'scene-bgm-flip-6s',
+    no: '02',
+    seed: true,
+    title: '진지한 브금 깔고 6초 뒤 컷 반전',
+    source: '연출 패턴 · 일반',
+    tags: ['컷 반전', '브금 대비', '타이밍'],
+    situation: '웅장한 오케스트라 브금을 깔고 인물이 비장하게 다가오다가, 6초 지점에서 화면이 뚝 끊기며 앙 뚱한 정적이나 전혀 상관없는 장면으로 넘어가기',
+    point: '음악과 화면의 톤을 일부러 6초 동안 붙여 두어 진짜 긴장하는 줄 알게 만든 뒤, 컷 하나로 분위기를 뒤집는 방식. 브금이 끊긴 직후 0.5초 정적을 넣어야 반전이 살아나고, 숏폼에서 3초 훅이 잘 안 먹히는 소재에 특히 잘 맞음.'
+  },
+  {
+    id: 'scene-smalltalk-in-crisis',
+    no: '03',
+    seed: true,
+    title: '위기 속 사소한 일상 대화 끼워 넣기',
+    source: '연출 패턴 · 일반',
+    tags: ['일상 대사', '긴장 완화', '엇박자'],
+    situation: '좀비가 몰려오는 복도에서 도망치는 도중, 한 사람이 "너 어제 그 드라마 봤어?"처럼 완전히 상관없는 말을 던지고 상대가 진지하게 답하기',
+    point: '큰 사건이 진행되는 프레임 위에 아주 사소한 대화를 얹으면 상황의 심각함과 대사의 시시함 사이에서 웃음이 터진다. 대사는 2~3문장으로 짧게 잘라야 리듬이 안 무너지고, 배경의 위기감은 계속 움직이고 있어야 효과가 살아난다.'
+  }
+];
+
+/* =========================================================
    state
    ========================================================= */
 const KEY_ITEMS = 'cutatelier.v1.items';
@@ -896,6 +1072,44 @@ function readJSON(k, fallback){
 function writeJSON(k, v){
   try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){}
 }
+
+/* =========================================================
+   묘사 장면 state
+   ========================================================= */
+const KEY_SCENES = 'cutAtelier.scenes.v1';
+const KEY_SCENE_GONE = 'cutAtelier.scenes.deleted.v1';
+
+state.tab = 'recipes';        // recipes | scenes
+state.scenes = loadScenes();
+state.sceneFilter = 'all';    // all | fav | tag:<태그>
+
+function cloneScene(s){ return JSON.parse(JSON.stringify(s)); }
+
+// 브라우저에 있는 장면을 먼저 읽고, 안 들어온 시드 장면만 채워 넣어요.
+// 사용자가 지운 시드는 deleted 목록에 남겨 두어 다시 생기지 않아요.
+function loadScenes(){
+  const gone = new Set(readJSON(KEY_SCENE_GONE, []) || []);
+  const raw = readJSON(KEY_SCENES, null);
+  const arr = Array.isArray(raw) ? raw.filter(s => s && s.title && !gone.has(s.id)) : [];
+  const have = new Set(arr.map(s => s.id));
+  SEED_SCENES.forEach(s => {
+    if(have.has(s.id) || gone.has(s.id)) return;
+    arr.push(cloneScene(s));
+    have.add(s.id);
+  });
+  return arr;
+}
+
+function saveScenes(){ writeJSON(KEY_SCENES, state.scenes); }
+
+// 시드는 선언한 순서로 앞에, 내가 추가한 장면은 최근 것이 먼저 오게.
+function orderedScenes(){
+  const seeds = SEED_SCENES.map(s => state.scenes.find(x => x.id === s.id)).filter(Boolean);
+  const mine = state.scenes.filter(x => !SEED_SCENES.some(s => s.id === x.id)).reverse();
+  return [...seeds, ...mine];
+}
+
+function sceneTags(s){ return Array.isArray(s.tags) ? s.tags : []; }
 
 function allItems(){
   const featured = SEED.filter(r => r.featured);
@@ -968,7 +1182,7 @@ function toast(msg, opts){
   toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
 }
 
-async function copyText(text, btn){
+async function copyText(text, btn, okMsg){
   let ok = false;
   try{
     if(navigator.clipboard && window.isSecureContext){
@@ -997,7 +1211,7 @@ async function copyText(text, btn){
       : '다시 시도';
     setTimeout(() => { btn.classList.remove('done'); btn.innerHTML = html; }, 1500);
   }
-  toast(ok ? '코드 복사됨 · 붙여넣기 하세요' : '복사가 막혔어요 · 코드를 직접 선택해 주세요');
+  toast(ok ? (okMsg || '코드 복사됨 · 붙여넣기 하세요') : '복사가 막혔어요 · 직접 선택해 주세요');
   return ok;
 }
 
@@ -1623,10 +1837,14 @@ function renderChips(){
     </button>`).join('');
 }
 
-function render(){
+function renderRecipes(){
   renderChips();
   const list = filtered();
   $('#statCount').textContent = allItems().length;
+  $('#statLabel').textContent = '레시피';
+  $('#metaLive').textContent = 'LIVE PREVIEW';
+  $('#tabNRecipes').textContent = allItems().length;
+  $('#tabNScenes').textContent = state.scenes.length;
 
   if(!list.length){
     grid.innerHTML = `
@@ -1720,13 +1938,222 @@ function render(){
 }
 
 /* =========================================================
+   묘사 장면 — 목록 / 카드 / 모달
+   ========================================================= */
+function sceneHay(s){
+  return [s.title, s.source, s.situation, s.point, sceneTags(s).join(' ')]
+    .filter(Boolean).join(' ').toLowerCase();
+}
+
+function filteredScenes(){
+  const q = state.query.trim().toLowerCase();
+  const f = state.sceneFilter || 'all';
+  return orderedScenes().filter(s => {
+    if(f === 'fav'){ if(!s.fav) return false; }
+    else if(f.indexOf('tag:') === 0){ if(!sceneTags(s).includes(f.slice(4))) return false; }
+    if(!q) return true;
+    return sceneHay(s).includes(q);
+  });
+}
+
+function renderSceneChips(){
+  const items = orderedScenes();
+  const counts = new Map();
+  items.forEach(s => sceneTags(s).forEach(t => counts.set(t, (counts.get(t) || 0) + 1)));
+  const tags = [...counts.entries()].sort((a, b) => (b[1] - a[1]) || a[0].localeCompare(b[0], 'ko'));
+  const defs = [
+    { key: 'all', label: '전체', n: items.length },
+    ...tags.map(([t, n]) => ({ key: 'tag:' + t, label: t, n })),
+    { key: 'fav', label: '★ 즐겨찾기', n: items.filter(s => s.fav).length }
+  ];
+  $('#chips').innerHTML = defs.map(d => `
+    <button class="chip" data-filter="${esc(d.key)}" aria-pressed="${state.sceneFilter === d.key}">
+      ${esc(d.label)}<span class="n">${d.n}</span>
+    </button>`).join('');
+}
+
+function sceneCopyText(s){
+  const lines = ['🎭 ' + s.title];
+  if(s.source) lines.push('출처 · ' + s.source);
+  if(sceneTags(s).length) lines.push('태그 · ' + sceneTags(s).join(', '));
+  if(s.situation) lines.push('', '상황·대사', s.situation);
+  if(s.point) lines.push('', '연출 포인트', s.point);
+  return lines.join('\n');
+}
+
+const SCENE_COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M15 6.2V5.4A2.4 2.4 0 0 0 12.6 3H5.4A2.4 2.4 0 0 0 3 5.4v7.2A2.4 2.4 0 0 0 5.4 15h.8"/></svg>';
+
+function sceneCardHTML(s){
+  const tags = sceneTags(s);
+  const isFav = !!s.fav;
+  return `
+  <article class="scard${s.lead ? ' scard--lead' : ''}" data-scene="${esc(s.id)}">
+    <div class="head">
+      <span class="badge scene"><i></i>묘사 장면</span>
+      ${s.seed ? '<span class="badge new">시드</span>' : '<span class="badge new">내가 추가</span>'}
+      <div class="sacts">
+        <button class="icobtn" data-sedit="${esc(s.id)}" aria-label="장면 수정" title="장면 수정">✎</button>
+        <button class="icobtn" data-sdel="${esc(s.id)}" aria-label="장면 삭제" title="장면 삭제">🗑</button>
+        <button class="fav" data-sfav="${esc(s.id)}" aria-pressed="${isFav}" aria-label="즐겨찾기 ${isFav ? '해제' : '추가'}">${isFav ? '★' : '☆'}</button>
+      </div>
+    </div>
+    <h3 class="title">${s.no ? `<span class="no">${esc(s.no)}</span>` : ''}${esc(s.title)}</h3>
+    ${s.source ? `<p class="src"><span class="eb" aria-hidden="true">📺</span>${esc(s.source)}</p>` : ''}
+    ${tags.length ? `<div class="tags">${tags.map(t => `<button class="tg" data-stag="${esc(t)}" title="${esc(t)} 태그로 보기">#${esc(t)}</button>`).join('')}</div>` : ''}
+    <div class="sblocks">
+      ${s.situation ? `<div class="sblock"><div class="lbl"><span aria-hidden="true">💬</span>상황·대사</div><p>${esc(s.situation)}</p></div>` : ''}
+      ${s.point ? `<div class="sblock sblock--point"><div class="lbl"><span aria-hidden="true">✨</span>연출·웃음 포인트</div><p>${esc(s.point)}</p></div>` : ''}
+    </div>
+    <div class="foot">
+      <span class="where">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v12"/><path d="M7.5 11.5 12 16l4.5-4.5"/></svg>
+        ${s.seed ? '시드 장면 · 수정·삭제 가능' : '내 장면 · localStorage'}
+      </span>
+      <button class="copy" data-scopy="${esc(s.id)}">${SCENE_COPY_ICON}장면 복사</button>
+    </div>
+  </article>`;
+}
+
+function bindSceneActions(){
+  $$('[data-sfav]', grid).forEach(btn => btn.addEventListener('click', () => {
+    const s = state.scenes.find(x => x.id === btn.dataset.sfav);
+    if(!s) return;
+    s.fav = !s.fav;
+    saveScenes();
+    render();
+    toast(s.fav ? '★ 장면을 즐겨찾기에 담았어요' : '즐겨찾기에서 뺐어요');
+  }));
+
+  $$('[data-sedit]', grid).forEach(btn => btn.addEventListener('click', () => openSceneModal(btn.dataset.sedit)));
+  $$('[data-sdel]', grid).forEach(btn => btn.addEventListener('click', () => deleteScene(btn.dataset.sdel)));
+
+  $$('[data-stag]', grid).forEach(btn => btn.addEventListener('click', () => {
+    state.sceneFilter = 'tag:' + btn.dataset.stag;
+    render();
+  }));
+
+  $$('[data-scopy]', grid).forEach(btn => btn.addEventListener('click', () => {
+    const s = state.scenes.find(x => x.id === btn.dataset.scopy);
+    if(!s) return;
+    copyText(sceneCopyText(s), btn, '장면 복사됨 · 붙여넣기 하세요');
+  }));
+}
+
+function renderScenes(){
+  renderSceneChips();
+  const list = filteredScenes();
+  $('#statCount').textContent = list.length;
+  $('#statLabel').textContent = '장면';
+  $('#metaLive').textContent = 'SCENE NOTES';
+  $('#tabNScenes').textContent = state.scenes.length;
+  $('#tabNRecipes').textContent = allItems().length;
+
+  if(!list.length){
+    const blank = !state.query.trim() && (state.sceneFilter || 'all') === 'all';
+    grid.innerHTML = `
+      <div class="empty">
+        <strong>${blank ? '아직 담아 둔 장면이 없어요' : '조건에 맞는 장면이 없어요'}</strong>
+        <span>${blank ? '새 장면을 담아 두면 여기 모여요.' : `지금 조건으로는 못 찾았어요. 검색어나 태그를 바꿔 보세요.`}</span>
+        <br>
+        <button class="btn" id="btnSceneReset">필터 초기화</button>
+        <button class="btn btn--primary" id="btnSceneNew">🎭 새 장면</button>
+      </div>`;
+    const r = $('#btnSceneReset');
+    if(r) r.addEventListener('click', () => {
+      state.query = ''; state.sceneFilter = 'all'; $('#q').value = ''; render();
+    });
+    const n = $('#btnSceneNew');
+    if(n) n.addEventListener('click', () => openSceneModal());
+    previews.length = 0;
+    return;
+  }
+
+  grid.innerHTML = list.map(sceneCardHTML).join('');
+  previews.length = 0;
+  bindSceneActions();
+}
+
+function render(){
+  if(state.tab === 'scenes') return renderScenes();
+  return renderRecipes();
+}
+
+function switchTab(tab){
+  state.tab = tab === 'scenes' ? 'scenes' : 'recipes';
+  const sc = state.tab === 'scenes';
+  $('#tabRecipes').setAttribute('aria-selected', String(!sc));
+  $('#tabScenes').setAttribute('aria-selected', String(sc));
+  $('#q').placeholder = sc ? '제목·출처·대사·포인트·태그로 검색' : '코드·제목·속성으로 검색';
+  $('#q').setAttribute('aria-label', sc ? '묘사 장면 검색' : '레시피 검색');
+  $('#btnAddLabel').textContent = sc ? '새 장면' : '새 코드';
+  render();
+}
+
+/* ---------- 장면 모달 ---------- */
+const sceneModal = $('#sceneModal');
+let sceneLastFocus = null;
+
+function openSceneModal(id){
+  const form = $('#sceneForm');
+  form.reset();
+  form.elements.id.value = '';
+  const s = id ? state.scenes.find(x => x.id === id) : null;
+  if(s){
+    form.elements.id.value = s.id;
+    form.elements.title.value = s.title || '';
+    form.elements.source.value = s.source || '';
+    form.elements.tags.value = sceneTags(s).join(', ');
+    form.elements.situation.value = s.situation || '';
+    form.elements.point.value = s.point || '';
+  }
+  $('#scTitle').innerHTML = '<span aria-hidden="true" style="font-size:16px">🎭</span> ' + (s ? '장면 수정' : '새 장면');
+  $('#sceneFormHint').textContent = s ? '수정 내용은 바로 저장돼요' : '저장하면 맨 앞에 붙어요';
+  sceneLastFocus = document.activeElement;
+  sceneModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => { const t = form.elements.title; if(t) t.focus(); }, 40);
+}
+
+function closeSceneModal(){
+  sceneModal.classList.remove('open');
+  document.body.style.overflow = '';
+  if(sceneLastFocus && sceneLastFocus.focus) sceneLastFocus.focus();
+}
+
+function deleteScene(id){
+  const s = state.scenes.find(x => x.id === id);
+  if(!s) return;
+  if(!confirm('장면 "' + s.title + '"을(를) 지울까요?\n지운 장면은 되돌릴 수 없어요.')) return;
+  state.scenes = state.scenes.filter(x => x.id !== id);
+  saveScenes();
+  if(s.seed){
+    const gone = new Set(readJSON(KEY_SCENE_GONE, []) || []);
+    gone.add(s.id);
+    writeJSON(KEY_SCENE_GONE, [...gone]);
+  }
+  render();
+  toast('장면을 지웠어요');
+}
+
+/* =========================================================
    filters / search
    ========================================================= */
 $('#chips').addEventListener('click', e => {
   const b = e.target.closest('[data-filter]');
   if(!b) return;
-  state.filter = b.dataset.filter;
+  if(state.tab === 'scenes') state.sceneFilter = b.dataset.filter;
+  else state.filter = b.dataset.filter;
   render();
+});
+
+$('#tabRecipes').addEventListener('click', () => switchTab('recipes'));
+$('#tabScenes').addEventListener('click', () => switchTab('scenes'));
+
+$('#tabRecipes').addEventListener('keydown', e => {
+  if(e.key === 'ArrowRight'){ e.preventDefault(); switchTab('scenes'); $('#tabScenes').focus(); }
+});
+$('#tabScenes').addEventListener('keydown', e => {
+  if(e.key === 'ArrowLeft'){ e.preventDefault(); switchTab('recipes'); $('#tabRecipes').focus(); }
 });
 
 let qTimer = null;
@@ -1758,7 +2185,62 @@ function closeModal(){
   if(lastFocus && lastFocus.focus) lastFocus.focus();
 }
 
-$('#btnAdd').addEventListener('click', openModal);
+$('#btnAdd').addEventListener('click', () => {
+  if(state.tab === 'scenes') openSceneModal();
+  else openModal();
+});
+
+/* 장면 모달 열기·닫기·저장 */
+$$('[data-close-scene]', sceneModal).forEach(el => el.addEventListener('click', closeSceneModal));
+
+$('#sceneForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const form = e.target;
+  const fd = new FormData(form);
+  const title = String(fd.get('title') || '').trim();
+  if(!title){
+    toast('장면 제목을 먼저 넣어 주세요');
+    form.elements.title.focus();
+    return;
+  }
+  const tags = String(fd.get('tags') || '')
+    .split(/[,，]/)
+    .map(t => t.trim().replace(/^#/, ''))
+    .filter(Boolean)
+    .slice(0, 8);
+  const payload = {
+    title: title.slice(0, 70),
+    source: String(fd.get('source') || '').trim().slice(0, 80),
+    tags,
+    situation: String(fd.get('situation') || '').trim(),
+    point: String(fd.get('point') || '').trim()
+  };
+  const editId = String(fd.get('id') || '');
+  if(editId){
+    const s = state.scenes.find(x => x.id === editId);
+    if(!s){ toast('장면을 찾지 못했어요'); closeSceneModal(); return; }
+    Object.assign(s, payload);
+    saveScenes();
+    closeSceneModal();
+    render();
+    toast('장면을 수정했어요');
+    return;
+  }
+  state.scenes.push({
+    id: 'scene-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+    ...payload,
+    fav: false,
+    createdAt: new Date().toISOString()
+  });
+  saveScenes();
+  closeSceneModal();
+  state.query = '';
+  state.sceneFilter = 'all';
+  $('#q').value = '';
+  if(state.tab !== 'scenes') switchTab('scenes'); else render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  toast('장면을 저장했어요 · 맨 앞에 붙였어요');
+});
 $$('[data-close]', modal).forEach(el => el.addEventListener('click', closeModal));
 
 $('#addForm').addEventListener('submit', async e => {
@@ -2155,7 +2637,8 @@ $('#btnExport').addEventListener('click', () => {
     version: 1,
     exportedAt: new Date().toISOString(),
     favorites: [...state.favs],
-    items: state.mine
+    items: state.mine,
+    scenes: state.scenes
   };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -2204,10 +2687,34 @@ $('#fileIn').addEventListener('change', e => {
         added++;
       });
       favs.forEach(id => { if(typeof id === 'string') state.favs.add(id); });
+
+      // 묘사 장면도 같이 복원 (예전 백업처럼 scenes가 없으면 건너뜀)
+      const scenes = Array.isArray(data.scenes) ? data.scenes : [];
+      let sceneAdded = 0;
+      const haveScenes = new Set(state.scenes.map(s => s.id));
+      scenes.forEach(raw => {
+        if(!raw || !raw.title) return;
+        const id = raw.id || ('scene-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5));
+        if(haveScenes.has(id)) return;
+        state.scenes.push({
+          id,
+          title: String(raw.title).slice(0, 70),
+          source: String(raw.source || '').slice(0, 80),
+          tags: Array.isArray(raw.tags) ? raw.tags.filter(t => typeof t === 'string').slice(0, 8) : [],
+          situation: String(raw.situation || ''),
+          point: String(raw.point || ''),
+          fav: !!raw.fav,
+          createdAt: raw.createdAt || ''
+        });
+        haveScenes.add(id);
+        sceneAdded++;
+      });
+      if(sceneAdded) saveScenes();
+
       writeJSON(KEY_ITEMS, state.mine);
       writeJSON(KEY_FAVS, [...state.favs]);
       render();
-      toast(added ? added + '개 불러왔어요' : '추가할 새 항목이 없었어요');
+      toast((added + sceneAdded) ? (added + sceneAdded) + '개 불러왔어요' : '추가할 새 항목이 없었어요');
     }catch(err){
       toast('JSON을 읽지 못했어요');
     }
@@ -2222,10 +2729,11 @@ $('#fileIn').addEventListener('change', e => {
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape'){
     if(modal.classList.contains('open')) closeModal();
+    else if(sceneModal.classList.contains('open')) closeSceneModal();
     else if(sheetModal.classList.contains('open')) closeSheet();
     else if(document.activeElement === $('#q') && $('#q').value){ $('#q').value = ''; state.query = ''; render(); }
   }
-  if(e.key === '/' && document.activeElement !== $('#q') && !modal.classList.contains('open') && !sheetModal.classList.contains('open')){
+  if(e.key === '/' && document.activeElement !== $('#q') && !modal.classList.contains('open') && !sceneModal.classList.contains('open') && !sheetModal.classList.contains('open')){
     e.preventDefault();
     $('#q').focus();
   }
