@@ -1020,8 +1020,18 @@ const SEED_SCENES = [
     point: '아포칼립스 긴장감을 한껏 올려놓고, 확인하자마자 지나치게 침착하고 뻔뻔한 현실 태도로 문을 닫아 버리는 엇박자 반전. AI 영상이나 숏폼 대본에서 "위기 상황 + 과하게 평온한 일상 대처" 공식으로 바로 변주해 쓰기 좋음.'
   },
   {
-    id: 'scene-bgm-flip-6s',
+    id: 'scene-store-greeting',
     no: '02',
+    seed: true,
+    title: '편의점 은신 중 좀비와 눈 마주치고 "어서 오세요" 발사',
+    source: 'AI 드라마 · 세상이 망하니 살맛납니다',
+    tags: ['좀비', 'B급 코미디', '직업병', '상황극'],
+    situation: '편의점 안에 숨어 있다가 밖의 좀비와 눈이 마주치자, 반사적으로 문 두드리는 소리에 맞춰 "어서 오세요"를 외쳐 버려서 들킴',
+    point: '들키면 끝장인 긴장 상태에서도 몸에 밴 알바생 직업병·일상 반사가 먼저 튀어나와 스스로 위기를 불러오는 자폭 개그. 위기 상황에서 자동반사 습관 하나로 분위기를 깨는 숏폼·상황극에 써먹기 좋음.'
+  },
+  {
+    id: 'scene-bgm-flip-6s',
+    no: '03',
     seed: true,
     title: '진지한 브금 깔고 6초 뒤 컷 반전',
     source: '연출 패턴 · 일반',
@@ -1031,7 +1041,7 @@ const SEED_SCENES = [
   },
   {
     id: 'scene-smalltalk-in-crisis',
-    no: '03',
+    no: '04',
     seed: true,
     title: '위기 속 사소한 일상 대화 끼워 넣기',
     source: '연출 패턴 · 일반',
@@ -1086,19 +1096,31 @@ state.sceneFilter = 'all';    // all | fav | tag:<태그>
 
 function cloneScene(s){ return JSON.parse(JSON.stringify(s)); }
 
-// 브라우저에 있는 장면을 먼저 읽고, 안 들어온 시드 장면만 채워 넣어요.
+// 브라우저에 있는 장면을 먼저 읽고, 안 들어온 시드 장면만 시드 자리에 끼워 넣어요.
+// 이미 사이트를 열어 둔 브라우저도 새로고침만 하면 새 시드가 제자리에 들어오고,
 // 사용자가 지운 시드는 deleted 목록에 남겨 두어 다시 생기지 않아요.
 function loadScenes(){
   const gone = new Set(readJSON(KEY_SCENE_GONE, []) || []);
   const raw = readJSON(KEY_SCENES, null);
   const arr = Array.isArray(raw) ? raw.filter(s => s && s.title && !gone.has(s.id)) : [];
-  const have = new Set(arr.map(s => s.id));
-  SEED_SCENES.forEach(s => {
-    if(have.has(s.id) || gone.has(s.id)) return;
-    arr.push(cloneScene(s));
-    have.add(s.id);
+  const byId = new Map(arr.map(s => [s.id, s]));
+  const seedIds = new Set(SEED_SCENES.map(s => s.id));
+
+  // 시드는 선언한 순서 그대로 앞자리에. 저장된 사본이 있으면 그 사본을 쓰고(수정 내용 유지),
+  // 없던 시드만 새로 끼워 넣어요. 번호(no)만 시드 선언값에 맞춰 줘요.
+  let dirty = false;
+  const merged = SEED_SCENES.filter(s => !gone.has(s.id)).map(seed => {
+    const cur = byId.get(seed.id);
+    if(!cur){ dirty = true; return cloneScene(seed); }
+    if(seed.no && cur.no !== seed.no){ cur.no = seed.no; dirty = true; }
+    return cur;
   });
-  return arr;
+  // 내가 추가한 장면은 앞 시드들 뒤에, 저장된 순서 그대로
+  arr.forEach(s => { if(!seedIds.has(s.id)) merged.push(s); });
+
+  if(merged.length !== arr.length || merged.some((s, i) => s.id !== arr[i].id)) dirty = true;
+  if(dirty) writeJSON(KEY_SCENES, merged);
+  return merged;
 }
 
 function saveScenes(){ writeJSON(KEY_SCENES, state.scenes); }
